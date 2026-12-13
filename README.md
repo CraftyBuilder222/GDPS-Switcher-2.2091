@@ -12,12 +12,12 @@ Version: **2.1.1** (`km7dev.gdps-switcher`)
 - Geometry Dash **2.2091**
 - Geode **6.1.0**
 - [Server API 2.2091 v4.1.1](https://github.com/hutchingd/Server-API-2.2091) (separate repo, required dependency)
-- Android **ARM32 or ARM64**, or **Windows x64**: the `.geode` in `finished-mod/` is one universal build containing `android32.so`, `android64.so`, and the Windows `.dll`, and the loader picks the right binary for your platform
+- Android **ARM32 or ARM64**, or **Windows x64**: the downloadable Release `.geode` is one universal build containing `android32.so`, `android64.so`, and the Windows `.dll`, and the loader picks the right binary for your platform
 
 ## Installation
 
 1. Install [Server API v4.1.1](https://github.com/hutchingd/Server-API-2.2091/releases) first.
-2. Download `km7dev.gdps-switcher.geode` from `finished-mod/` in this repo or from the Releases page and install it.
+2. Download `km7dev.gdps-switcher.geode` from the Releases page and install it.
 3. Open GDPS Switcher from the main menu (green switch icon), add your private server, and select it.
 
 > **Upgrading from the earlier build?** Re-select your server once after installing this version, then restart the game. Older builds could lose the selected server across restarts. That is fixed in this release.
@@ -49,7 +49,7 @@ geode build -p windows --config Minisizerel
 geode package merge <android32.geode> <android64.geode> <windows.geode>
 ```
 
-The sources in this repo are the exact ones used to build the `.geode` file in `finished-mod/`.
+The sources in this repo are the exact ones used to build the Release `.geode` files.
 
 ## Credits
 
