@@ -1,7 +1,7 @@
 # GDPS Switcher 2.2091 (Beta Port)
 
-> **Beta port for Geometry Dash 2.2091 on Android.**
-> Community port of the original GDPS Switcher mod, updated for GD 2.2091 and Geode 6.1.0 with universal Android ARM support. Expect rough edges. Back up your save data before using a beta build.
+> **Beta port for Geometry Dash 2.2091 on Android and Windows.**
+> Community port of the original GDPS Switcher mod, updated for GD 2.2091 and Geode 6.1.0 with universal Android and Windows support. Expect rough edges. Back up your save data before using a beta build.
 
 GDPS Switcher adds a menu to Geometry Dash where you can add, edit, and switch between private servers (GDPSes). Each server gets its own save-data folder, so progress stays separate per server.
 
@@ -12,7 +12,7 @@ Version: **2.1.1** (`km7dev.gdps-switcher`)
 - Geometry Dash **2.2091**
 - Geode **6.1.0**
 - [Server API 2.2091 v4.1.1](https://github.com/hutchingd/Server-API-2.2091) (separate repo, required dependency)
-- Android **ARM32 or ARM64**: the `.geode` in `finished-mod/` is a universal build containing both `android32.so` and `android64.so`, and the loader picks the right one for your device
+- Android **ARM32 or ARM64**, or **Windows x64**: the `.geode` in `finished-mod/` is one universal build containing `android32.so`, `android64.so`, and the Windows `.dll`, and the loader picks the right binary for your platform
 
 ## Installation
 
@@ -43,9 +43,10 @@ Requires the Geode CLI and SDK 6.1.0, the Android NDK, and Server API v4.1.1 ins
 ```sh
 geode build -p android32 --config Minisizerel
 geode build -p android64 --config Minisizerel
+geode build -p windows --config Minisizerel
 
-# Merge both ABIs into one universal .geode
-geode package merge <android32.geode> <android64.geode>
+# Merge all platform builds into one universal .geode
+geode package merge <android32.geode> <android64.geode> <windows.geode>
 ```
 
 The sources in this repo are the exact ones used to build the `.geode` file in `finished-mod/`.
