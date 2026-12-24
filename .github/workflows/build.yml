@@ -24,10 +24,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Server API dependency
+      - name: Unpack Server API headers for CMake
         run: |
-          mkdir -p "$HOME/.local/share/Geode/mods"
-          cp km7dev.server_api.geode "$HOME/.local/share/Geode/mods/"
+          mkdir -p build/geode-deps/km7dev.server_api
+          7z x km7dev.server_api.geode -obuild/geode-deps/km7dev.server_api
 
       - name: Build the mod
         uses: geode-sdk/build-geode-mod@main
