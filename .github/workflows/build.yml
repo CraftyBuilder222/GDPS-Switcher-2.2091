@@ -31,6 +31,7 @@ jobs:
           build-config: Minisizerel
           combine: true
           use-lto: false
+          extra-packages: km7dev.server_api.geode
 
   package:
     name: Merge universal .geode
