@@ -24,6 +24,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install Server API dependency
+        run: |
+          mkdir -p "$HOME/.local/share/Geode/mods"
+          cp km7dev.server_api.geode "$HOME/.local/share/Geode/mods/"
+
       - name: Build the mod
         uses: geode-sdk/build-geode-mod@main
         with:
@@ -31,7 +36,6 @@ jobs:
           build-config: Minisizerel
           combine: true
           use-lto: false
-          extra-packages: km7dev.server_api.geode
 
   package:
     name: Merge universal .geode
