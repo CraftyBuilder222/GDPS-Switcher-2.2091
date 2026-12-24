@@ -28,6 +28,7 @@ jobs:
         run: |
           mkdir -p build/geode-deps/km7dev.server_api
           7z x km7dev.server_api.geode -obuild/geode-deps/km7dev.server_api
+          echo '{}' > build/geode-deps/km7dev.server_api/geode-dep-options.json
 
       - name: Build the mod
         uses: geode-sdk/build-geode-mod@main
