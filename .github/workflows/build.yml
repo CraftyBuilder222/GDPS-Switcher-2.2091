@@ -18,7 +18,7 @@ jobs:
       matrix:
         config:
           - name: iOS
-            os: macos-26
+            os: macos-15
             target: iOS
     runs-on: ${{ matrix.config.os }}
     steps:
@@ -28,7 +28,7 @@ jobs:
         run: |
           mkdir -p build/geode-deps/km7dev.server_api
           7z x km7dev.server_api.geode -obuild/geode-deps/km7dev.server_api
-          echo '{}' > build/geode-deps/km7dev.server_api/geode-dep-options.json
+          echo '{"required": true}' > build/geode-deps/km7dev.server_api/geode-dep-options.json
 
       - name: Build the mod
         uses: geode-sdk/build-geode-mod@main
