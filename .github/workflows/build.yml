@@ -26,7 +26,7 @@ jobs:
       - name: Build the mod
         uses: geode-sdk/build-geode-mod-docker@main
         with:
-          target: iOS
+          target: ios
           build-config: Minisizerel
           combine: true
           use-lto: false
