@@ -18,7 +18,7 @@ jobs:
       matrix:
         config:
           - name: iOS
-            os: xcode-27
+            os: macos-26
             target: iOS
     runs-on: ${{ matrix.config.os }}
     steps:
