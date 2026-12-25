@@ -28,18 +28,13 @@ jobs:
         with:
           target: ios
           build-config: Minisizerel
-          combine: true
-          use-lto: false
 
-  package:
-    name: Merge universal .geode
-    needs: [build]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: geode-sdk/build-geode-mod/combine@main
-        id: build
-
-      - uses: actions/upload-artifact@v4
+      - name: Upload iOS .geode
+        uses: actions/upload-artifact@v4
         with:
-          name: universal-geode
-          path: ${{ steps.build.outputs.build-output }}
+          name: gdps-switcher-ios
+          path: |
+            build-ios/*.geode
+            build/*.geode
+            *.geode
+            !km7dev.server_api.geode
